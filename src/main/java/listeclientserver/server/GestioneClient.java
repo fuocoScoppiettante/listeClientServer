@@ -35,14 +35,28 @@ public class GestioneClient extends Thread {
             PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
             String richiesta = in.readLine();
+            String nominativo = in.readLine();
             
+            out.println("CasteServer v1.0");
+
             do {
-                out.println("CasteServer v1.0");
-                if(richiesta.equals("!")){
+                
+                if (richiesta.equals("!")){
+                    s.close();
                     break;
                 }
 
-                if()
+                if(liste.contains(richiesta)){
+                    out.println("OK");
+                    if(liste.get(Integer.parseInt(richiesta)-1).contains(nominativo)){
+                        out.println("OK");
+                        out.print(liste.get(Integer.parseInt(richiesta)-1).indexOf(nominativo)+1);
+                    } else {
+                        out.println("KO");
+                    }      
+                } else {
+                    out.println("KO");
+                }
 
             } while (true);
 
